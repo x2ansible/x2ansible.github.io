@@ -93,6 +93,12 @@ data:
           rules:
             - allow: [Template]
     x2a:
+      scm:
+        # The one host each OAuth provider above is registered against (no default).
+        # Edit when using GitHub Enterprise or a self-hosted GitLab (its `audience`).
+        authHosts:
+          github: github.com
+          gitlab: gitlab.com
       callbackBaseUrl: "http://{{ .Release.Name }}-developer-hub.{{ .Release.Namespace }}.svc.cluster.local:7007/api/x2a"
       kubernetes:
         image: quay.io/x2ansible/x2a-convertor
