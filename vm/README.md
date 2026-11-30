@@ -140,10 +140,13 @@ and adds it to `signInPage`. Supply the corresponding `*_CLIENT_SECRET` too;
 the template deliberately does not validate pairs or values. Missing or
 unrecognized Secrets produce null providers and a null sign-in page.
 The six known OAuth variables are imported through optional Secret references.
-`x2a.scm.authHosts` in `app_config.yaml` names the one GitHub and one GitLab host
-the OAuth providers belong to (`github.com` and `gitlab.com`); X2A refuses tokens
-for any other host. Edit it, plus `integrations:` and the provider `audience` or
-`enterpriseInstanceUrl`, for GitHub Enterprise or a self-hosted GitLab.
+`x2a.scm.authHosts` in `app_config.yaml` names the one GitHub, GitLab and
+Bitbucket Cloud host the OAuth providers belong to (`github.com`, `gitlab.com`
+and `bitbucket.org`); X2A refuses tokens for any other host. Edit it, plus
+`integrations:` and the provider `audience` or `enterpriseInstanceUrl`, for GitHub
+Enterprise or a self-hosted GitLab. GitLab does not appear in the repository
+picker until the commented `integrations.gitlab` entry in `app_config.yaml` is
+uncommented.
 
 ```bash
 kubectl -n rhdh create secret generic x2a-auth --from-env-file=/path/to/auth.env
