@@ -107,10 +107,10 @@ auth:
 
 ## SCM hosts and authHosts
 
-The conversion project template offers the GitHub and GitLab hosts listed under `integrations:` (plus `bitbucket.org`) in its repository pickers, so self-hosted GitLab and GitHub Enterprise instances work without editing the template. Add the instance to `integrations:`, configure the matching auth provider as shown above, and set `x2a.scm.authHosts` (below); hosts not named there are left out of the picker.
+The conversion project template offers the GitHub and GitLab hosts listed under `integrations:` in its repository pickers, so self-hosted GitLab and GitHub Enterprise instances work without editing the template. Add the instance to `integrations:`, configure the matching auth provider as shown above, and set `x2a.scm.authHosts` (below); hosts not named there are left out of the picker.
 
 {: .warning }
-**Breaking change (plugins 2.1.0):** `x2a.scm.authHosts` is required and has **no default**, not even for `github.com` or `gitlab.com`. Until it is set, running phases, bulk runs, the CSV bulk import and the repository picker refuse every GitHub or GitLab host with an error naming the missing key.
+**Breaking change (plugins 2.1.0, and 2.2.0 for Bitbucket):** `x2a.scm.authHosts` is required and has **no default**, not even for `github.com`, `gitlab.com` or `bitbucket.org`. Until it is set, running phases, bulk runs, the CSV bulk import and the repository picker refuse every GitHub or GitLab host with an error naming the missing key. Bitbucket Cloud needs `x2a.scm.authHosts.bitbucket` from plugins 2.2.0; until it is set, Bitbucket tokens are refused on every path.
 
 Backstage auth providers are configured once per provider type, so the OAuth token they issue is valid for a single host. X2Ansible therefore hands a token only to the host named in `x2a.scm.authHosts`:
 
@@ -120,12 +120,13 @@ x2a:
     authHosts:
       github: github.com             # or the host of auth.providers.github.<env>.enterpriseInstanceUrl
       gitlab: gitlab.example.com     # the host of auth.providers.gitlab.<env>.audience
+      bitbucket: bitbucket.org       # the only valid value; required for Bitbucket Cloud
 ```
 
 - The value is a bare host or a URL (the GitLab `audience` can be copied as is). A non-default port is part of the host (`gitlab.example.com:8443`).
-- Bitbucket Cloud is always `bitbucket.org` and needs no entry.
+- `bitbucket` is required for Bitbucket Cloud and has no default. The only valid value is `bitbucket.org`; any other value does not match, so Bitbucket stays hidden and its tokens are refused. Backstage always injects `bitbucket.org` and the frontend cannot see whether it is configured, so this key is the only declaration it can read. When credentials are requested (`requestUserCredentials`), the repository picker hides `bitbucket.org` silently unless the key is set; without `requestUserCredentials` it is still offered.
 - Keeping `authHosts` in sync with the auth provider configuration is up to you; the frontend cannot verify it.
-- RHDH 1.10 maps every `integrations:` host to the auth provider of its type out of the box. Newer RHDH releases do this through the `app-integrations` plugin: keep it enabled (it is by default), otherwise custom hosts get a sign-in error and no token. Other Backstage apps must register `ScmAuth.forGitlab(api, { host })` (or the GitHub equivalent) for custom hosts.
+- RHDH 1.10 or later maps every `integrations:` host to the auth provider of its type via the `app-integrations` plugin: keep it enabled (it is by default), otherwise custom hosts get a sign-in error and no token. Other Backstage apps must register `ScmAuth.forGitlab(api, { host })` (or the GitHub equivalent) for custom hosts.
 - RHDH dynamic plugin deployments must list `X2ARepoUrlPickerExtension` in `scaffolderFieldExtensions` (see [`deploy/app.yaml`](https://github.com/x2ansible/x2ansible.github.io/blob/main/deploy/app.yaml)); otherwise the repository fields silently become plain text inputs.
 - Only one GitHub, one GitLab and one Bitbucket Cloud host can be authenticated at a time. Azure, Gerrit, Gitea and Bitbucket Server are not offered.
 
