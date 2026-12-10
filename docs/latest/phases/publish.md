@@ -64,8 +64,7 @@ uv run app.py publish-project my-project nginx_multisite \
 uv run app.py publish-aap \
   --target-repo https://github.com/org/my-project.git \
   --target-branch main \
-  --project-id my-project \
-  --module-name example_module
+  --project-id my-project
 ```
 
 ## Platform Usage
