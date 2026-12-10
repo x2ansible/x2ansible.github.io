@@ -73,7 +73,7 @@ podman run --rm -ti \
   migrate --source-dir /app/source/ --source-technology Chef --high-level-migration-plan migration-plan.md --module-migration-plan migration-plan-nginx-multisite.md "Convert the 'nginx-multisite' module"
 ```
 
-This generates a complete Ansible project under `ansible/` using ansible-creator, with roles in `ansible/collections/ansible_collections/x2a/project/roles/`. Publish this project directly; no separate assembly step is needed. When AAP env vars are set, migrate also searches Private Automation Hub for reusable collections.
+This generates a complete Ansible project under `ansible/` using ansible-creator, with roles in `ansible/collections/ansible_collections/x2a/project/roles/`. When `--target-repo` and `--target-branch` are supplied, migrate also writes AAP Project, Inventory, inventory-source, and Job Template files to each role's `aap-configuration/` directory; generated credentials are attached to the template and the Job Template uses the generated project inventory. Set `--execution-environment-name` only when the Job Template should use a specific Execution Environment; when omitted, AAP selects its default. When AAP connection settings are set, migrate also searches Private Automation Hub for reusable collections.
 
 ## Publish to AAP (Optional)
 
