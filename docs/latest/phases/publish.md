@@ -69,7 +69,17 @@ uv run app.py publish-aap \
 
 ## Platform Usage
 
-In the web interface, the Publish phase handles both steps: it creates the project structure, pushes to the target repository, and syncs to AAP if credentials are configured.
+In the web interface, migration writes the generated Ansible project and pushes its changes to the target repository. The Publish phase verifies the generated AAP configuration artifact and makes it available to the module.
+
+When that artifact is available, the module page can open the **Publish AAP configuration** software template. The template checks out the exact source commit, validates and finalizes the draft resources, and commits them to the selected AAP configuration repository. You can override the inventory, SCM credential, and execution environment; otherwise the generated values are retained.
+
+The suggested destination is:
+
+```
+config/dev/<stable-project-directory>/<module>/
+```
+
+The destination path is editable. If the selected directory already contains `controller_*.yml` files, X2A merges the new resources into those files instead of replacing them.
 
 ## Review Checklist
 
@@ -77,6 +87,7 @@ In the web interface, the Publish phase handles both steps: it creates the proje
 - Playbook references the correct role
 - `collections/requirements.yml` lists required collections
 - `inventory/hosts.yml` contains intended hosts
+- Generated AAP configuration is committed to the intended configuration repository
 - AAP Project syncs successfully (if using AAP)
 
 ## Key Properties
