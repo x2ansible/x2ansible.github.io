@@ -84,7 +84,7 @@ uv run app.py migrate \
 
 ```
 
-This generates a complete Ansible project under `ansible/` using ansible-creator, with roles in `ansible/collections/ansible_collections/x2a/project/roles/`. Publish this project directly; no separate assembly step is needed. When AAP env vars are set, migrate also searches Private Automation Hub for reusable collections.
+This generates a complete Ansible project under `ansible/` using ansible-creator, with roles in `ansible/collections/ansible_collections/x2a/project/roles/`. When `--target-repo` and `--target-branch` are supplied, migrate also writes AAP Project, Inventory, inventory-source, and Job Template files to each role's `aap-configuration/` directory; generated credentials are attached to the template and the Job Template uses the generated project inventory. Set `--execution-environment-name` only when the Job Template should use a specific Execution Environment; when omitted, AAP selects its default. When AAP connection settings are set, migrate also searches Private Automation Hub for reusable collections.
 
 ## Publish to AAP (Optional)
 
@@ -103,6 +103,8 @@ Commit and push the complete generated `ansible/` project to your Git repository
 The migrate step already creates the Ansible project. Commit and push that project, then optionally run **`publish-aap`** to register it with AAP and request a sync. Check the sync job's final status in AAP.
 
 `--project-id` identifies the migration for AAP naming; it is not a local path or a repository subdirectory selector. `AAP_PROJECT_NAME`, when set, overrides the AAP project name.
+
+To generate the AAP files during migration, pass `--target-repo` and `--target-branch`. You can also pass `--project-id` for stable naming and `--scm-credential-name` when the AAP Project needs an existing SCM credential. The files are written to `ansible/collections/ansible_collections/x2a/project/roles/<module>/aap-configuration/`, alongside the generated credential files. The Job Template draft uses `ansible/run_<module>.yml`; the publishing flow rewrites that path when it moves the configuration into its final Config-as-Code repository.
 
 Molecule scenarios remain part of the generated project and are run separately by developers or CI, not by publishing.
 

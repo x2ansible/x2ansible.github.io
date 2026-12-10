@@ -203,6 +203,21 @@ uv run app.py migrate [OPTIONS] USER_REQUIREMENTS
 - `--high-level-migration-plan` (default: Sentinel.UNSET)
   High level migration plan file produced by the init command. Path is relative to the --source-dir. Example: migration-plan.md
 
+- `--target-repo`
+  Git repository URL used by the generated AAP Project.
+
+- `--target-branch`
+  Git branch used by the generated AAP Project.
+
+- `--project-id`
+  Stable migration ID used to name the AAP Project and Job Template.
+
+- `--scm-credential-name`
+  Optional existing SCM credential name for the generated AAP Project.
+
+- `--execution-environment-name`
+  Optional existing Execution Environment name for the generated Job Template.
+
 ### Full Help
 
 ```
@@ -212,7 +227,7 @@ Usage: migrate [OPTIONS] USER_REQUIREMENTS
 
 Options:
   --source-dir DIRECTORY          Source directory to migrate
-  --source-technology [chef|puppet|salt|powershell|ansible]
+  --source-technology [bladelogic|chef|puppet|salt|powershell|ansible]
                                   Source technology to migrate from
   --module-migration-plan FILE    Module migration plan file produced by the
                                   analyze command. Must be in the format:
@@ -223,6 +238,17 @@ Options:
                                   High level migration plan file produced by
                                   the init command. Path is relative to the
                                   --source-dir. Example: migration-plan.md
+  --target-repo TEXT              Git repository URL used by the generated AAP
+                                  Project.
+  --target-branch TEXT            Git branch used by the generated AAP
+                                  Project.
+  --project-id TEXT               Stable migration ID used to name the AAP
+                                  Project and Job Template.
+  --scm-credential-name TEXT      Optional existing SCM credential name for
+                                  the generated AAP Project.
+  --execution-environment-name TEXT
+                                  Optional existing Execution Environment name
+                                  for the generated Job Template.
   --help                          Show this message and exit.
 ```
 
